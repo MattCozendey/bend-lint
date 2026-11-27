@@ -1963,9 +1963,10 @@ const getCheck = async (checker: Checker, path: string, facts: Wanted): Promise<
     validity.own.forEach((key) => tryGet(() => writeNewFileAtomically(getValidPath(key), "")));
   } catch (e) {
     // A check that fails gives no facts; `bend <file> --check-only` says why. What bend.ts throws
-    // for the file is an Err; anything else is a fault of the checker or of this glue, not of the
-    // file, and its message goes to the user.
-    if ((e as { $?: unknown } | null)?.$ !== "Err") {
+    // for the file is an Err, or a RangeError when the file is too deep for the stack (Bend's CLI
+    // fails the check so too); anything else is a fault of the checker or of this glue, not of
+    // the file, and its message goes to the user.
+    if ((e as { $?: unknown } | null)?.$ !== "Err" && !(e instanceof RangeError)) {
       throw new Error(`checking ${path}: ${getErrorMessageFromUnknown(e)}`, { cause: e });
     }
   } finally {
