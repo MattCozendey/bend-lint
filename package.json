@@ -22,11 +22,11 @@
     "typecheck": "bun ./src/meta/link-bend.ts && bun ./src/meta/typecheck.ts"
   },
   "devDependencies": {
-    "@oxlint/plugins": "1.94.0",
+    "@oxlint/plugins": "1.96.0",
     "@types/bun": "1.4.5",
-    "oxfmt": "0.79.0",
-    "oxlint": "1.94.0",
-    "oxlint-tsgolint": "7.0.2007",
+    "oxfmt": "0.81.0",
+    "oxlint": "1.96.0",
+    "oxlint-tsgolint": "7.0.2009",
     "typebox": "1.4.7",
     "typescript": "7.0.2"
   },
@@ -35,5 +35,5 @@
   },
   "packageManager": "bun@1.4.5",
   "bendRelease": "bendlang/bend/v2.0.40",
-  "bendWindows": "MattCozendey/bend/0d24ee59c8b6eac389e0dfdc4a457925cfcee097"
+  "bendWindows": "MattCozendey/bend/54656c43b8a494fe3c6bb2bbe6fb2f8bbee1ea6e"
 }
